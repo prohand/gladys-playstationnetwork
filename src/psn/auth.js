@@ -34,6 +34,9 @@ const SCOPE = 'psn:mobile.v2.core psn:clientapp';
 /** Renew a token this long before it expires. */
 const EXPIRY_MARGIN_MS = 2 * 60 * 1000;
 
+// `fetch` alone waits up to 5 minutes for a silent server.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 /** Why authentication failed: `code` drives the message shown to the user. */
 export class PsnAuthError extends Error {
   /**
@@ -74,7 +77,7 @@ export function createAuth({ fetch, store, clock = Date.now }) {
 
   async function call(url, init) {
     try {
-      return await fetch(url, init);
+      return await fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
     } catch (err) {
       throw new PsnAuthError('NETWORK', `Sony sign-in unreachable: ${err.message}`);
     }

@@ -15,6 +15,7 @@
 // is reported as such, never retried in a loop.
 // -----------------------------------------------------------------------------
 
+import { REQUEST_TIMEOUT_MS } from './auth.js';
 import { normalizePresence } from './presence.js';
 
 const M_BASE = 'https://m.np.playstation.com/api';
@@ -46,6 +47,7 @@ export function createPsnApi({ fetch, auth }) {
           Accept: 'application/json',
           'Accept-Language': 'en-US',
         },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
     } catch (err) {
       throw new PsnApiError(0, `PlayStation Network unreachable: ${err.message}`);

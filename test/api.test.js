@@ -89,3 +89,17 @@ test('throttling and network errors keep their status', async () => {
   psn.down = true;
   await assert.rejects(api.getPresence(ME.accountId), { status: 0 });
 });
+
+test('every request has a deadline', async () => {
+  const psn = createFakePsn();
+  const signals = [];
+  const fetch = (url, options) => {
+    signals.push(options.signal);
+    return psn.fetch(url, options);
+  };
+  const auth = createAuth({ fetch, store: createMemoryStore() });
+  auth.setNpsso(NPSSO);
+  await createPsnApi({ fetch, auth }).getMyAccountId();
+  assert.ok(signals.length > 1, 'the sign-in and the read');
+  assert.ok(signals.every((signal) => signal instanceof AbortSignal));
+});

@@ -6,6 +6,11 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A PlayStation Network server that never answers no longer blocks the reads for up to five
+  minutes: every request now gives up after 15 seconds.
+
 ## [0.1.4] - 2026-11-16
 
 - Maintenance release, no functional change.
