@@ -18,12 +18,14 @@
 // when the integration is installed is not "started".
 // -----------------------------------------------------------------------------
 
+import { dateFormatter } from '../dateFormatter.js';
+
 const MINUTE_MS = 60 * 1000;
 
 /** Date (YYYY-MM-DD) and milliseconds since midnight, in a time zone. */
 export function localDay(now, timeZone) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-CA', {
+    dateFormatter('en-CA', {
       timeZone,
       year: 'numeric',
       month: '2-digit',

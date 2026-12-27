@@ -17,6 +17,7 @@
 
 import { WIDGET_COLORS } from '@gladysassistant/integration-sdk';
 import { DEVICE_TYPES, FEATURES, friendIds } from '../devices/index.js';
+import { dateFormatter } from '../dateFormatter.js';
 
 /** Key of the manifest widget. Never renamed: dashboards store it. */
 export const PSN_WIDGET = 'psn_status';
@@ -83,7 +84,7 @@ function formatDate(iso, language, timeZone) {
     return null;
   }
   try {
-    return new Intl.DateTimeFormat(language || 'en', {
+    return dateFormatter(language || 'en', {
       timeZone,
       dateStyle: 'short',
       timeStyle: 'short',

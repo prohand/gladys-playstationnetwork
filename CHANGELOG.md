@@ -6,6 +6,10 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Memory growth: the date formatters are now reused instead of being created again for every date, which could fill the memory of the container over time.
+
 ## [0.1.5] - 2026-12-22
 
 ### Fixed
